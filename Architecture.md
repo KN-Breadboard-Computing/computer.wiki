@@ -7,17 +7,24 @@ The developed architecture is based on the von Neumann model. Its most important
 * a peripheral devices responsible for processor-user interaction
 
 ## Units
-* Arithemtic Logic Unit(**ALU**): 
-* Memory Unit(**MU**):
-* Control Unit(**CU**):
+* **Arithemtic Logic Unit** - _ALU_: unit that performs arithmetic calculations(arithmetic negation, addition, subtraction, multiplication by 2 and division by 2), logical calculations(not, or, and, xor, right shift and left shift) and generates constants(zero, one, minus one)
+
+* **Memory Unit** - _MU_: unit that writes words to memory and reads words from memory using _REG_MBR_ and _REG_MAR_; memory word is 8-bit; memory has 2^17 addresses - MSB of address can be set programatically, further bits are taken from _REG_MAR_; the 8 highest bits of _MAR_ can be easy programatically clear to read word using less operations
+
+* **Control Unit** - _CU_: unit that is reponsible for entering program to memory, fetching and executing successive instructions, interpreting _ALU_ flags and processing interrupts; it uses microcode counter - _MC_ - to perform microinstructions(each instruction consist of few microinstructions); logic is programmed on EEPROMs.  
+
+* **Program Counter** - _PC_: unit that counts and holds address of next instruction in memory to perform; value of _PC_ can be also clear or set from _ADDRESS_BUS_
+
+* **Stack Counter** - _STC_: unit that counts and holds address of current stack top; value of _STC_ can be also clear or set from _ADDRESS_BUS_
+
+* **Clock Unit** - unit that generates a signal with a preset frequency; signal can be generate also using button
 
 ## Registers
-Our architecture have a collection of registers:
 * **Register A** - _REG_A_: 8-bit register, the first the registers used by the ALU in the process of performing calculations
 
 * **Register B** - _REG_B_: 8-bit register, the second the registers used by the ALU in the process of performing calculations
 
-* **Temporary Register** - _REG_TMP_: 16-bit register, it is used to process of splitting 16-bit address to two 8-bit words to write address to memory or read address from memory(memory words are 8-bit), it can be used also to store data
+* **Temporary Register** - _REG_TMP_: 16-bit register, it is used to process of splitting 16-bit address to two 8-bit words to write address to memory or read address from memory(memory words are 8-bit), it can be used also to store 8-bit data, then _REG_TMP_ divides into _REG_TMPH_ and _REG_TMPL_
 
 * **Memory Access Register** - _REG_MAR_: 16 -bit register, it is used to store address of memory to write word to/read word from memory
 
@@ -26,3 +33,8 @@ Our architecture have a collection of registers:
 * **Flags Register** - _REG_F_: 8-bit register, it is used to store flags of _ALU_
 
 * **Instruction Register** - _IR_: 8-bit register, it is used to hold current opcode
+
+## Buses
+* **Data Bus** - 8-bit bus, it is used to transfering word between registers: _REG_A_, _REG_B_, _REG_F_, _REG_TMPH_, _REG_TMPL_, _REG_MBR_, IR
+
+* **Address Bus** - 16-bit bus, it is used to transfering addresses between _REG_TMP_, _REG_MAR_, _PC_, _STC_
