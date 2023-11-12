@@ -38,3 +38,15 @@ The developed architecture is based on the von Neumann model. Its most important
 * **Data Bus** - 8-bit bus, it is used to transfering word between registers: _REG_A_, _REG_B_, _REG_F_, _REG_TMPH_, _REG_TMPL_, _REG_MBR_, IR
 
 * **Address Bus** - 16-bit bus, it is used to transfering addresses between _REG_TMP_, _REG_MAR_, _PC_, _STC_
+
+## ALU Flags
+* **Sign Flag** - _REG_F[0]_: if bit is set then _ALU_ result was negative otherwise result was non-negative
+
+* **Parity Flag** - _REG_F[1]_: if bit is set then _ALU_ result was odd otherwise result was even
+
+* **Zero Flag** - _REG_F[2]_: if bit is set then _ALU_ result was not zero otherwise result was zero
+
+* **Carry Flag** - _REG_F[3]_: if bit is set then _ALU_ result for unsigned numbers operations is out of range otherwise result is correct
+
+* **Overflow Flag** - _REG_F[4]_: if bit is set then _ALU_ result for signed numbers operations is out of range otherwise result is correct
+
