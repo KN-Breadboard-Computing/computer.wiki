@@ -11,7 +11,7 @@ The developed architecture is based on the von Neumann model. Its most important
 
 * **Memory Unit** - _MU_: unit that writes words to memory and reads words from memory using _REG_MBR_ and _REG_MAR_; memory word is 8-bit; memory has 2^17 addresses - MSB of address can be set programatically, further bits are taken from _REG_MAR_; the 8 highest bits of _MAR_ can be easy programatically clear to read word using less operations
 
-* **Control Unit** - _CU_: unit that is reponsible for entering program to memory, fetching and executing successive instructions, interpreting _ALU_ flags and processing interrupts; it uses microcode counter - _MC_ - to perform microinstructions(each instruction consist of few microinstructions); logic is programmed on EEPROMs.  
+* **Control Unit** - _CU_: unit that is reponsible for entering program to memory, fetching and executing successive instructions, interpreting _ALU_ flags and processing interrupts; it uses microcode counter - _MC_ - to perform microinstructions(each instruction consist of few microinstructions); logic is programmed on EEPROMs
 
 * **Program Counter** - _PC_: unit that counts and holds address of next instruction in memory to perform; value of _PC_ can be also clear or set from _ADDRESS_BUS_
 
