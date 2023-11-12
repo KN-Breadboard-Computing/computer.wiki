@@ -17,7 +17,7 @@ The developed architecture is based on the von Neumann model. Its most important
 
 * **Stack Counter** - _STC_: unit that counts and holds address of current stack top; value of _STC_ can be also clear or set from _ADDRESS_BUS_
 
-* **Clock Unit** - unit that generates a signal with a preset frequency; signal can be generate also using button
+* **Clock Unit** - _CLK_: unit that generates a signal with a preset frequency; signal can be generate also using button
 
 ## Registers
 * **Register A** - _REG_A_: 8-bit register, the first the registers used by the ALU in the process of performing calculations
@@ -32,10 +32,10 @@ The developed architecture is based on the von Neumann model. Its most important
 
 * **Flags Register** - _REG_F_: 8-bit register, it is used to store flags of _ALU_
 
-* **Instruction Register** - _IR_: 8-bit register, it is used to hold current opcode
+* **Instruction Register** - _REG_IR_: 8-bit register, it is used to hold current opcode
 
 ## Buses
-* **Data Bus** - 8-bit bus, it is used to transfering word between registers: _REG_A_, _REG_B_, _REG_F_, _REG_TMPH_, _REG_TMPL_, _REG_MBR_, IR
+* **Data Bus** - 8-bit bus, it is used to transfering word between registers: _REG_A_, _REG_B_, _REG_F_, _REG_TMPH_, _REG_TMPL_, _REG_MBR_, _REG_IR_
 
 * **Address Bus** - 16-bit bus, it is used to transfering addresses between _REG_TMP_, _REG_MAR_, _PC_, _STC_
 
@@ -49,4 +49,6 @@ The developed architecture is based on the von Neumann model. Its most important
 * **Carry Flag** - _REG_F[3]_: if bit is set then result for unsigned numbers operations is out of range otherwise result is correct
 
 * **Overflow Flag** - _REG_F[4]_: if bit is set then result for signed numbers operations is out of range otherwise result is correct
+
+Bits _REG_F[5]_, _REG_F[6]_, _REG_F[7]_ are not used
 
