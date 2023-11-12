@@ -9,7 +9,7 @@ The developed architecture is based on the von Neumann model. Its most important
 ## Units
 * **Arithemtic Logic Unit** - _ALU_: unit that performs arithmetic calculations(arithmetic negation, addition, subtraction, multiplication by 2 and division by 2), logical calculations(not, or, and, xor, right shift and left shift) and generates constants(zero, one, minus one)
 
-* **Memory Unit** - _MU_: unit that writes words to memory and reads words from memory using _REG_MBR_ and _REG_MAR_; memory word is 8-bit; memory has 2^17 addresses - MSB of address can be set programatically, further bits are taken from _REG_MAR_; the 8 highest bits of _MAR_ can be easy programatically clear to read word using less operations
+* **Memory Unit** - _MU_: unit that writes words to memory and reads words from memory using _REG_MBR_ and _REG_MAR_; memory word is 8-bit; memory has $2^{17}$ addresses - MSB of address can be set programatically, further bits are taken from _REG_MAR_; the 8 highest bits of _MAR_ can be easy programatically clear to read word using less operations
 
 * **Control Unit** - _CU_: unit that is reponsible for entering program to memory, fetching and executing successive instructions(sending signals to units), interpreting _ALU_ flags and processing interrupts; it uses microcode counter - _MC_ - to perform microinstructions(each instruction consist of few microinstructions); logic is programmed on EEPROMs
 
@@ -52,3 +52,8 @@ The developed architecture is based on the von Neumann model. Its most important
 
 Bits _REG_F[5]_, _REG_F[6]_, _REG_F[7]_ are not used
 
+## Decoder
+Decoder is part of _CU_. It decodes opcode while taking _REG_F_, interrupts and operating mode(entering or executing program) into consideration.
+
+Decoding is 3-step process:
+1. The input is $S_4S_3S_2S_1S_0I_7I_6I_5I_4I_3I_2I_1I_0$, where $S_k$ is bit representing k-th interrrupt and $I_7I_6I_5I_4I_3I_2I_1I_0$ is read from memory opcode. If each $S_k$ is equal to zero then the result is $I_7I_6I_5I_4I_3I_2I_1I_0$ otherwise result is 8-bit opcode representing jump to defined address in memory to handle specific interrupt.
