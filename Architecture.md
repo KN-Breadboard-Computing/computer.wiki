@@ -56,4 +56,8 @@ Bits _REG_F[5]_, _REG_F[6]_, _REG_F[7]_ are not used
 Decoder is part of _CU_. It decodes opcode while taking _REG_F_, interrupts and operating mode(entering or executing program) into consideration.
 
 Decoding is 3-step process:
-1. The input is $S_4S_3S_2S_1S_0I_7I_6I_5I_4I_3I_2I_1I_0$, where $S_k$ is bit representing k-th interrrupt and $I_7I_6I_5I_4I_3I_2I_1I_0$ is read from memory opcode. If each $S_k$ is equal to zero then the result is $I_7I_6I_5I_4I_3I_2I_1I_0$ otherwise result is 8-bit opcode representing jump to defined address in memory to handle specific interrupt.
+1. The input is $S_4S_3S_2S_1S_0I_7I_6I_5I_4I_3I_2I_1I_0$, where $S_k$ is bit representing k-th interrrupt and $I_7I_6I_5I_4I_3I_2I_1I_0$ is read from memory opcode. If each $S_k$ is equal to zero then the result is $I_7I_6I_5I_4I_3I_2I_1I_0$ otherwise the result is 8-bit opcode representing jump to defined address in memory to handle specific interrupt. Let's denote output by $I^{\'}_7I^{\'}_6I^{\'}_5I^{\'}_4I^{\'}_3I^{\'}_2I^{\'}_1I^{\'}_0$.
+
+2. The input is $F_4F_3F_2F_1F_0I_7I_6I_5I_4I_3I_2I_1I_0$, where $F_k$ is _REG_F[k]_ and $I^{\'}_7I^{\'}_6I^{\'}_5I^{\'}_4I^{\'}_3I^{\'}_2I^{\'}_1I^{\'}_0$ is preprocessed opcode. If preprocessed opcode depends on flags - e.g. conditional jumps - and proper flag is set correctly then the result is preprocessed opcode, if proper flag is set incorrectly then result is skip opcode. If preprocessed opcode doesn't depend on flags then the result is preprocessed opcode. Let's denote output by $I^{\'\'}_7I^{\'\'}_6I^{\'\'}_5I^{\'\'}_4I^{\'\'}_3I^{\'\'}_2I^{\'\'}_1I^{\'\'}_0$.
+
+3.  The input is $MI^{\'\'}_7I^{\'\'}_6I^{\'\'}_5I^{\'\'}_4I^{\'\'}_3I^{\'\'}_2I^{\'\'}_1I^{\'\'}_0C_3C_2C_1C_0$, where $M$ is operating mode, $I^{\'\'}_7I^{\'\'}_6I^{\'\'}_5I^{\'\'}_4I^{\'\'}_3I^{\'\'}_2I^{\'\'}_1I^{\'\'}_0$ is proper opcode and $C_3C_2C_1C_0$ is microcode counter. The output for each microcode is set of signals which manage all the components
