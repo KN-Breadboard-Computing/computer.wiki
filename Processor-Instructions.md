@@ -15,7 +15,11 @@ Fetch always takes 2 cycles. Decode + Execute takes variable number of cycles.
 ## Instruction Table
 Fetching instruction:
 
-$REG\\_MAR \leftarrow PC$ <br> $REG\\_IR \leftarrow MEM[REG\\_MAR]$; <br> $PC \leftarrow PC+1$
+$$
+REG\\_MAR \leftarrow PC \newline
+REG\\_IR \leftarrow MEM[REG\\_MAR] \newline
+PC \leftarrow PC+1 
+$$
 
 ### Move Instructions
 | Mnemonic | Opcode | Total cycles number | Description |
@@ -26,7 +30,7 @@ $REG\\_MAR \leftarrow PC$ <br> $REG\\_IR \leftarrow MEM[REG\\_MAR]$; <br> $PC \l
 | MOVBIMM | 0b00000100 | 4 | $REG\\_B \leftarrow MEM[P1]$ |
 | MOVAABS | 0b00000101 | 8 | $REG\\_TMPH \leftarrow MEM[PC]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_TMPL \leftarrow MEM[PC]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_A \leftarrow MEM[REG\\_TMP]$ |
 | MOVBABS | 0b00000110 | 8 | $REG\\_TMPH \leftarrow MEM[PC]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_TMPL \leftarrow MEM[PC]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_B \leftarrow MEM[REG\\_TMP]$ |
-| MOVABSA | 0b00000110 | 8 | $REG\\_MBR$ |
+| MOVABSA | 0b00000110 | 8 | $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPH \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_TMPL \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ $REG\\_MAR \leftarrow REG\\_TMP$ <br> $REG\\_MBR \leftarrow REG\\_A$ <br> $MEM[REG\\_MAR] \leftarrow REG\\_MBR$ |
 
 ### ALU Instructions
 | Mnemonic | Opcode | Total cycles number | Description |
