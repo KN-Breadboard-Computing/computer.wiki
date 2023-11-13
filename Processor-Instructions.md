@@ -24,23 +24,36 @@ $PC \leftarrow PC+1$
 | --- | --- | --- | --- |
 | MOVAB | 0b00000001 | 3 | $REG\\_A \leftarrow  REG\\_B$ | 
 | MOVBA | 0b00000010 | 3 | $REG\\_B \leftarrow  REG\\_A$ | 
-| MOVAIMM | 0b00000011 | 4 | $REG\\_MAR \leftarrow PC$ <br> $REG\\_A \leftarrow MEM[REG\\_MAR]$ |
-| MOVBIMM | 0b00000100 | 4 | $REG\\_MAR \leftarrow PC$ <br> $REG\\_B \leftarrow MEM[REG\\_MAR]$ |
-| MOVAABS | 0b00000101 | 8 | $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPH \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPL \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow REG\\_TMP$ <br> $REG\\_A \leftarrow MEM[REG\\_MAR]$ |
-| MOVBABS | 0b00000110 | 8 | $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPH \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPL \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow REG\\_TMP$ <br> $REG\\_B \leftarrow MEM[REG\\_MAR]$ |
-| MOVABSA | 0b00000110 | 8 | $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPH \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPL \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow REG\\_TMP$ <br> $REG\\_MBR \leftarrow REG\\_A$ <br> $MEM[REG\\_MAR] \leftarrow REG\\_MBR$ |
-| MOVABSB | 0b00000111 | 8 | $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPH \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPL \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow REG\\_TMP$ <br> $REG\\_MBR \leftarrow REG\\_B$ <br> $MEM[REG\\_MAR] \leftarrow REG\\_MBR$ |
+| MOVAF | 0b00000011 | 3 | $REG\\_A \leftarrow  REG\\_F$ |
+| MOVBF | 0b00000100 | 3 | $REG\\_B \leftarrow  REG\\_F$ |
+| MOVATH | 0b00000101 | 3 | $REG\\_A \leftarrow  REG\\_TMPH$ |
+| MOVBTH | 0b00000110 | 3 | $REG\\_B \leftarrow  REG\\_TMPH$ |
+| MOVATL | 0b00000111 | 3 | $REG\\_A \leftarrow  REG\\_TMPL$ |
+| MOVBTL | 0b00001000 | 3 | $REG\\_B \leftarrow  REG\\_TMPL$ |
+| MOVTHA | 0b00001001 | 3 | $REG\\_TMPH \leftarrow  REG\\_A$ |
+| MOVTHB | 0b00001010 | 3 | $REG\\_TMPH \leftarrow  REG\\_B$ |
+| MOVTLA | 0b00001011 | 3 | $REG\\_TMPL \leftarrow  REG\\_A$ |
+| MOVTLB | 0b00001100 | 3 | $REG\\_TMPL \leftarrow  REG\\_B$ |
+| MOVAIMM | 0b00001101 | 4 | $REG\\_MAR \leftarrow PC$ <br> $REG\\_A \leftarrow MEM[REG\\_MAR]$ |
+| MOVBIMM | 0b00001110 | 4 | $REG\\_MAR \leftarrow PC$ <br> $REG\\_B \leftarrow MEM[REG\\_MAR]$ |
+| MOVAABS | 0b00001111 | 8 | $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPH \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPL \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow REG\\_TMP$ <br> $REG\\_A \leftarrow MEM[REG\\_MAR]$ |
+| MOVBABS | 0b00010000 | 8 | $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPH \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPL \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow REG\\_TMP$ <br> $REG\\_B \leftarrow MEM[REG\\_MAR]$ |
+| MOVABSA | 0b00010001 | 8 | $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPH \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPL \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow REG\\_TMP$ <br> $REG\\_MBR \leftarrow REG\\_A$ <br> $MEM[REG\\_MAR] \leftarrow REG\\_MBR$ |
+| MOVABSB | 0b00010010 | 8 | $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPH \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPL \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow REG\\_TMP$ <br> $REG\\_MBR \leftarrow REG\\_B$ <br> $MEM[REG\\_MAR] \leftarrow REG\\_MBR$ |
+| MOVABSIMM | 0b00010011 | 10 | $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPH \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPL \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow PC$ <br> $PC \leftarrow PC+1$ <br>$REG\\_MBR \leftarrow MEM[REG\\_MAR]$ <br> $REG\\_MAR \leftarrow REG\\_TMP$ <br> $MEM[REG\\_MAR] \leftarrow REG\\_MBR$
 
 ### ALU Instructions
 | Mnemonic | Opcode | Total cycles number | Description |
 | --- | --- | --- | --- |
+| ADDA | 0b00010100 | 3 | $REG\\_A \leftarrow REG\\_A + REG\\_B$ <br> save flags to $REG\\_F$ |
+| ADDB | 0b00010100 | 3 | $REG\\_B \leftarrow REG\\_A + REG\\_B$ <br> save flags to $REG\\_F$ |
+| ADDMEM | 0b00010100 | 9 | $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPH \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPL \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow REG\\_TMP$ <br> $REG\\_MBR \leftarrow REG\\_A + REG\\_B$ <br> save flags to $REG\\_F$ <br> $MEM[REG\\_MAR] \leftarrow REG\\_MBR$
 
-
-### Stack Instructions
+### Jump Instructions
 | Mnemonic | Opcode | Total cycles number | Description |
 | --- | --- | --- | --- |
 
-### Jump Instructions
+### Stack Instructions
 | Mnemonic | Opcode | Total cycles number | Description |
 | --- | --- | --- | --- |
 
@@ -48,4 +61,5 @@ $PC \leftarrow PC+1$
 | Mnemonic | Opcode | Total cycles number | Description |
 | --- | --- | --- | --- |
 | NOP | 0b00000000 | 3 | do nothing for 1 cycle |
-| HALT | 0b11111111 | 2 | don't go to next instruction |
+| SKIP | 0b11111110 | 2 | go to the next instruction |
+| HALT | 0b11111111 | 2 | don't go to the next instruction |
