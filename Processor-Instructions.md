@@ -60,12 +60,12 @@ $PC \leftarrow PC+1$
 | SUBBAA | 0b00010100 | 3 | $REG\\_A \leftarrow REG\\_B - REG\\_A$ <br> save flags to $REG\\_F$ |
 | SUBBAB | 0b00010100 | 3 | $REG\\_B \leftarrow REG\\_B - REG\\_A$ <br> save flags to $REG\\_F$ |
 | SUBBAMEM | 0b00010100 | 9 | $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPH \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPL \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow REG\\_TMP$ <br> $REG\\_MBR \leftarrow REG\\_B - REG\\_A$ <br> save flags to $REG\\_F$ <br> $MEM[REG\\_MAR] \leftarrow REG\\_MBR$
-| INVAA | 0b00010100 | 3 | $REG\\_A \leftarrow ~REG\\_A$ <br> save flags to $REG\\_F$ |
-| INVAB | 0b00010100 | 3 | $REG\\_B \leftarrow ~REG\\_A$ <br> save flags to $REG\\_F$ |
-| INVAMEM | 0b00010100 | 9 | $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPH \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPL \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow REG\\_TMP$ <br> $REG\\_MBR \leftarrow ~REG\\_A$ <br> save flags to $REG\\_F$ <br> $MEM[REG\\_MAR] \leftarrow REG\\_MBR$
-| INVBA | 0b00010100 | 3 | $REG\\_A \leftarrow ~REG\\_B$ <br> save flags to $REG\\_F$ |
-| INVBB | 0b00010100 | 3 | $REG\\_B \leftarrow ~REG\\_B$ <br> save flags to $REG\\_F$ |
-| INVBMEM | 0b00010100 | 9 | $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPH \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPL \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow REG\\_TMP$ <br> $REG\\_MBR \leftarrow ~REG\\_B$ <br> save flags to $REG\\_F$ <br> $MEM[REG\\_MAR] \leftarrow REG\\_MBR$
+| INVAA | 0b00010100 | 3 | $REG\\_A \leftarrow \\ \\ not \\ \\ REG\\_A$ <br> save flags to $REG\\_F$ |
+| INVAB | 0b00010100 | 3 | $REG\\_B \leftarrow \\ \\ not \\ \\ REG\\_A$ <br> save flags to $REG\\_F$ |
+| INVAMEM | 0b00010100 | 9 | $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPH \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPL \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow REG\\_TMP$ <br> $REG\\_MBR \leftarrow \\ \\ not \\ \\ REG\\_A$ <br> save flags to $REG\\_F$ <br> $MEM[REG\\_MAR] \leftarrow REG\\_MBR$
+| INVBA | 0b00010100 | 3 | $REG\\_A \leftarrow \\ \\ not \\ \\ REG\\_B$ <br> save flags to $REG\\_F$ |
+| INVBB | 0b00010100 | 3 | $REG\\_B \leftarrow \\ \\ not \\ \\ REG\\_B$ <br> save flags to $REG\\_F$ |
+| INVBMEM | 0b00010100 | 9 | $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPH \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPL \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow REG\\_TMP$ <br> $REG\\_MBR \leftarrow \\ \\ not \\ \\ REG\\_B$ <br> save flags to $REG\\_F$ <br> $MEM[REG\\_MAR] \leftarrow REG\\_MBR$
 | ORA | 0b00010100 | 3 | $REG\\_A \leftarrow REG\\_A \\ \\ or \\ \\ REG\\_B$ <br> save flags to $REG\\_F$ |
 | ORB | 0b00010100 | 3 | $REG\\_B \leftarrow REG\\_A \\ \\ or \\ \\ REG\\_B$ <br> save flags to $REG\\_F$ |
 | ORMEM | 0b00010100 | 9 | $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPH \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPL \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow REG\\_TMP$ <br> $REG\\_MBR \leftarrow REG\\_A \\ \\ or \\ \\ REG\\_B$ <br> save flags to $REG\\_F$ <br> $MEM[REG\\_MAR] \leftarrow REG\\_MBR$
