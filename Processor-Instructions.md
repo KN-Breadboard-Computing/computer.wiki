@@ -13,14 +13,20 @@ Each instruction has own 8-bit opcode so the maximum number of instructions is 2
 Fetch always takes 2 cycles. Decode + Execute takes variable number of cycles.
 
 ## Instruction Table
+Fetching instruction:
+
+$REG\\_MAR \leftarrow PC$ <br> $REG\\_IR \leftarrow MEM[REG\\_MAR]$; <br> $PC \leftarrow PC+1$
+
 ### Move Instructions
 | Mnemonic | Opcode | Total cycles number | Description |
 | --- | --- | --- | --- |
 | MOVAB | 0b00000001 | 3 | $REG\\_A \leftarrow  REG\\_B$ | 
 | MOVBA | 0b00000010 | 3 | $REG\\_B \leftarrow  REG\\_A$ | 
-| MOVAIMM | 0b00000011 | 4 | $REG\\_A \leftarrow MEM[PC+1]$ |
-| MOVBIMM | 0b00000100 | 4 | $REG\\_B \leftarrow MEM[PC+1]$ |
-| MOVAABS | 0b00000101 | 8 | $TMPH \leftarrow MEM[PC+1]$ <br> $TMPL \leftarrow MEM[PC+1]$ <br> $REG\\_A \leftarrow MEM[TMP]$ |
+| MOVAIMM | 0b00000011 | 4 | $REG\\_A \leftarrow MEM[PC]$ |
+| MOVBIMM | 0b00000100 | 4 | $REG\\_B \leftarrow MEM[P1]$ |
+| MOVAABS | 0b00000101 | 8 | $REG\\_TMPH \leftarrow MEM[PC]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_TMPL \leftarrow MEM[PC]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_A \leftarrow MEM[REG\\_TMP]$ |
+| MOVBABS | 0b00000110 | 8 | $REG\\_TMPH \leftarrow MEM[PC]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_TMPL \leftarrow MEM[PC]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_B \leftarrow MEM[REG\\_TMP]$ |
+| MOVABSA | 0b00000110 | 8 | $REG\\_MBR$ |
 
 ### ALU Instructions
 | Mnemonic | Opcode | Total cycles number | Description |
