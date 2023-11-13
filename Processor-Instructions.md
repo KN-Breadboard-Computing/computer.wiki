@@ -72,6 +72,12 @@ $PC \leftarrow PC+1$
 | ANDA | 0b00010100 | 3 | $REG\\_A \leftarrow REG\\_A \\ \\ and \\ \\ REG\\_B$ <br> save flags to $REG\\_F$ |
 | ANDB | 0b00010100 | 3 | $REG\\_B \leftarrow REG\\_A \\ \\ and \\ \\ REG\\_B$ <br> save flags to $REG\\_F$ |
 | ANDMEM | 0b00010100 | 9 | $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPH \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPL \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow REG\\_TMP$ <br> $REG\\_MBR \leftarrow REG\\_A \\ \\ and \\ \\ REG\\_B$ <br> save flags to $REG\\_F$ <br> $MEM[REG\\_MAR] \leftarrow REG\\_MBR$
+| SHRAA | 0b00010100 | 3 | $REG\\_A \leftarrow REG\\_A \\ \\ >> \\ \\ 1$ <br> save flags to $REG\\_F$ |
+| SHRAB | 0b00010100 | 3 | $REG\\_B \leftarrow REG\\_A \\ \\ >> \\ \\ 1$ <br> save flags to $REG\\_F$ |
+| SHRAMEM | 0b00010100 | 9 | $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPH \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPL \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow REG\\_TMP$ <br> $REG\\_MBR \leftarrow REG\\_A \\ \\ >> \\ \\ 1$ <br> save flags to $REG\\_F$ <br> $MEM[REG\\_MAR] \leftarrow REG\\_MBR$
+| SHRBA | 0b00010100 | 3 | $REG\\_A \leftarrow REG\\_B \\ \\ >> \\ \\ 1$ <br> save flags to $REG\\_F$ |
+| SHRBB | 0b00010100 | 3 | $REG\\_B \leftarrow REG\\_B \\ \\ >> \\ \\ 1$ <br> save flags to $REG\\_F$ |
+| SHRBMEM | 0b00010100 | 9 | $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPH \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow PC$ <br> $REG\\_TMPL \leftarrow MEM[REG\\_MAR]$ <br> $PC \leftarrow PC+1$ <br> $REG\\_MAR \leftarrow REG\\_TMP$ <br> $REG\\_MBR \leftarrow REG\\_B \\ \\ >> \\ \\ 1$ <br> save flags to $REG\\_F$ <br> $MEM[REG\\_MAR] \leftarrow REG\\_MBR$
 
 ### Jump Instructions
 | Mnemonic | Opcode | Total cycles number | Description |
