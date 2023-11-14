@@ -16,8 +16,7 @@ Fetch always takes 2 cycles. Decode + Execute takes variable number of cycles.
 Fetching instruction:
 
 $REG\\_MAR \leftarrow PC$ <br>
-$REG\\_IR \leftarrow MEM[REG\\_MAR]$ <br>
-$PC \leftarrow PC+1$
+$REG\\_IR \leftarrow MEM[REG\\_MAR]$ && $PC \leftarrow PC+1$ <br>
 
 ### Move Instructions
 | Mnemonic | Opcode | Total cycles number | Description |
