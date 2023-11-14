@@ -7,7 +7,7 @@ The developed architecture is based on the von Neumann model. Its most important
 * a peripheral devices responsible for processor-user interaction
 
 ## Units
-* **Arithemtic Logic Unit** - _ALU_: unit that performs arithmetic calculations(arithmetic negation, addition, subtraction, multiplication by 2 and division by 2), logical calculations(not, or, and, xor, right shift and left shift) and generates constants(zero, one, minus one)
+* **Arithemtic Logic Unit** - _ALU_: unit that performs arithmetic calculations in two's complement system(arithmetic negation, addition, subtraction, multiplication by 2 and division by 2), logical calculations(not, or, and, xor, right shift and left shift) and generates constants(zero, one, minus one)
 
 * **Memory Unit** - _MU_: unit that writes words to memory and reads words from memory using _REG_MBR_ and _REG_MAR_; memory word is 8-bit; memory has $2^{17}$ addresses - MSB of address can be set programatically, further bits are taken from _REG_MAR_; the 8 highest bits of _MAR_ can be easy programatically clear to read word using less operations
 
